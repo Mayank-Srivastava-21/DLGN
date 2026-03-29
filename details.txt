@@ -1,0 +1,33 @@
+~/dl/
+├── disaster_world/                    # ROS 2 package
+│   ├── package.xml
+│   ├── CMakeLists.txt
+│   ├── worlds/
+│   │   └── disaster_zone.sdf
+│   ├── models/
+│   │   ├── cone/
+│   │   ├── barrier/
+│   │   ├── vehicle/
+│   │   └── pillar/
+│   ├── launch/
+│   │   └── disaster_launch.py
+│   └── config/
+│       └── robots.yaml
+├── perception/                         # Python package
+│   ├── __init__.py
+│   ├── detector.py
+│   ├── graph_builder.py
+│   └── config.py
+├── dlg_network/                        # PyTorch GNN package
+│   ├── __init__.py
+│   ├── model.py
+│   ├── trainer.py
+│   └── utils.py
+├── communication/
+│   ├── __init__.py
+│   ├── comm_manager.py
+│   └── relocalizer.py
+├── scripts/
+│   ├── run_experiment.py
+│   └── evaluate.py
+└── README.md

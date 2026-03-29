@@ -1,0 +1,216 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="disaster_zone">
+    
+    <!-- Physics -->
+    <physics name="default" type="ode">
+      <gravity>0 0 -9.81</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>10</iters>
+        </solver>
+      </ode>
+    </physics>
+    
+    <!-- Ground Plane with Uneven Terrain -->
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.8</mu>
+                <mu2>0.8</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ========== SEMANTIC ANCHORS ========== -->
+    
+    <!-- Red Cone 1 (Northwest) -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Cone</uri>
+      <name>cone_1</name>
+      <pose>-20 15 0 0 0 0</pose>
+    </include>
+    
+    <!-- Red Cone 2 -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Cone</uri>
+      <name>cone_2</name>
+      <pose>-15 20 0 0 0 0</pose>
+    </include>
+    
+    <!-- Red Cone 3 -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Cone</uri>
+      <name>cone_3</name>
+      <pose>-25 25 0 0 0 0</pose>
+    </include>
+    
+    <!-- Yellow Barrier 1 -->
+    <model name="barrier_1">
+      <static>true</static>
+      <pose>5 -10 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2 0.2 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.7 0.1 1</ambient>
+            <diffuse>0.9 0.8 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2 0.2 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    
+    <!-- Yellow Barrier 2 -->
+    <model name="barrier_2">
+      <static>true</static>
+      <pose>10 -15 0 0 0 1.57</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2 0.2 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.7 0.1 1</ambient>
+            <diffuse>0.9 0.8 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2 0.2 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    
+    <!-- Vehicle 1 (Wrecked Car) -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Simple Vehicle</uri>
+      <name>vehicle_1</name>
+      <pose>-30 -20 0 0 0 0</pose>
+    </include>
+    
+    <!-- Vehicle 2 -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Simple Vehicle</uri>
+      <name>vehicle_2</name>
+      <pose>25 -25 0 0 0 1.57</pose>
+    </include>
+    
+    <!-- Pillar 1 -->
+    <model name="pillar_1">
+      <static>true</static>
+      <pose>-10 -30 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    
+    <!-- Pillar 2 -->
+    <model name="pillar_2">
+      <static>true</static>
+      <pose>15 -35 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.5</radius>
+              <length>2.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    
+    <!-- ========== AMBIENT LIGHTING ========== -->
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
+    
+    <light name="ambient" type="point">
+      <pose>0 0 5 0 0 0</pose>
+      <diffuse>0.3 0.3 0.3 1</diffuse>
+      <range>100</range>
+      <attenuation>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+    
+  </world>
+</sdf>
