@@ -163,7 +163,7 @@ bash install_dependencies.sh
 
 ```bash
 cd scripts
-python run_experiments.py
+python run_experiment.py
 ```
 
 ## 📚 Citation
