@@ -154,7 +154,7 @@ This makes the system considerably more practical for real-world, intermittent-c
 ## 🛠️ Installation
 
 ```bash
-git clone https://github.com/gauravjha7704/DLGN.git
+git clone https://github.com/Mayank-Srivastava-21/DLGN.git
 cd DLGN
 pip install -r requirements.txt
 ```
@@ -163,6 +163,19 @@ pip install -r requirements.txt
 
 ```bash
 python main.py
+```
+
+## 📚 Citation
+
+If you use this work, please cite it as:
+
+```bibtex
+@misc{dlgn2026,
+  title        = {Decentralized Latent Graph Navigation: GPS-Denied Multi-Robot Scene Matching via Graph-Structured Latent Representations},
+  author       = {Mayank Srivastava, Pragati Nayak, Rachit Bakshi, Gaurav Kumar Jha},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Mayank-Srivastava-21/DLGN}},
+}
 ```
 
 
