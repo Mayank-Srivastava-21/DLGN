@@ -156,13 +156,14 @@ This makes the system considerably more practical for real-world, intermittent-c
 ```bash
 git clone https://github.com/Mayank-Srivastava-21/DLGN.git
 cd DLGN
-pip install -r requirements.txt
+bash install_dependencies.sh
 ```
 
 ## ▶️ Run
 
 ```bash
-python main.py
+cd scripts
+python run_experiments.py
 ```
 
 ## 📚 Citation
