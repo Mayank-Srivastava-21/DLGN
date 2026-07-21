@@ -36,6 +36,95 @@ Collaboration between unmanned aerial vehicles (UAVs) and unmanned ground vehicl
 
 ---
 
+## Repository Structure
+
+```
+DLGN/
+├── communication/
+│   ├── comm_manager.py
+│   └── relocalizer.py
+├── disaster_world/
+│   ├── launch/
+│   ├── worlds/
+│   ├── CMakeLists.txt
+│   └── package.xml
+├── dlg_network/
+│   └── model.py
+├── models/
+│   └── yolo11n.pt
+├── perception/
+│   ├── detector.py
+│   └── graph_builder.py
+├── scripts/
+│   ├── ablation_study.py
+│   ├── batch_experiment.py
+│   ├── generate_paper_figures.py
+│   ├── high_scale_experiment.py
+│   ├── offline_experiment.py
+│   ├── parallel_ablation_study.py
+│   ├── plot_comparison.py
+│   ├── plot_comprehensive_results.py
+│   ├── plot_highscale_results.py
+│   ├── plot_results.py
+│   ├── run_2000s_experiment.py
+│   └── run_experiment.py
+├── README.md
+├── details.txt
+├── install_dependencies.sh
+├── minimal_test.py
+├── test_environment.py
+└── yolo11n.pt
+```
+
+### File-by-file description
+
+| Path | What it does |
+|---|---|
+| `communication/comm_manager.py` | Implements the blackout-resilient communication link (Section 4). Models each UAV→UGV transmission as a Bernoulli trial with `P_receive = 1 − p_loss`, and handles packaging/sending the compact latent anchor `z_UAV`. |
+| `communication/relocalizer.py` | Runs on the UGV side. Generates candidate semantic graphs `G_UGV(y)` over a sliding spatial window, encodes them, finds the best pose hypothesis `ŷ = argmin‖z_UGV(y) − z_UAV‖`, computes the correction `Δ = ŷ − y_dead_reckoning`, and applies the **bounded** update (clipped to `Δ_max`). |
+| `disaster_world/launch/` | ROS 2 launch files that spawn the UAV (Iris) and UGV (Husky), start Gazebo, and bring up the perception/communication nodes for a trial. |
+| `disaster_world/worlds/` | Gazebo world definition files (`.sdf`/`.world`) for the two simulated 100 m × 100 m test arenas — **Environment A** and **Environment B** (see table below). |
+| `disaster_world/CMakeLists.txt` | Build configuration for the `disaster_world` ROS 2/colcon package. |
+| `disaster_world/package.xml` | ROS 2 package manifest — declares dependencies (Gazebo, ROS 2 packages) and package metadata. |
+| `dlg_network/model.py` | Core DLGN network: the GCN encoder `f(·)` (message-passing update rule + permutation-invariant readout), and the combined loss `L = L_contrastive + λ·L_semantic` used to train cross-view-consistent latent anchors. |
+| `models/yolo11n.pt` | Trained YOLOv11n object-detector weights (mAP50 = 0.98, mAP50-95 = 0.95, recall = 0.94, precision = 0.98) deployed identically on both UAV and UGV. |
+| `perception/detector.py` | Runs YOLOv11n inference on onboard RGB frames; filters detections below 0.5 confidence or smaller than 20×20 px. |
+| `perception/graph_builder.py` | Converts YOLO detections into the semantic graph: builds nodes (one-hot class + confidence) and k-NN (k=3) edges encoding Euclidean distance and relative bearing, regenerated at 2 Hz. |
+| `scripts/run_experiment.py` | Main entry point — runs a single end-to-end DLGN mission trial (detection → graph → GCN → comms → relocalization) in Gazebo. |
+| `scripts/run_2000s_experiment.py` | Runs a single long-duration (~2000 s) mission trial, useful for stress-testing drift/recovery over extended runs. |
+| `scripts/batch_experiment.py` | Automates running many trials across all packet-loss conditions (60/70/80/90%) for statistical evaluation (mean ± std over 50 trials). |
+| `scripts/high_scale_experiment.py` | Runs experiments at a larger/more demanding scale (e.g., bigger map, more objects) to test scalability. |
+| `scripts/offline_experiment.py` | Replays/evaluates the pipeline on pre-recorded data rather than a live Gazebo session — used for faster iteration. |
+| `scripts/ablation_study.py` | Runs the ablation experiments from Section 6.2: bounded vs. unbounded pose correction, and full loss vs. contrastive-only loss. |
+| `scripts/parallel_ablation_study.py` | Parallelized (multi-process) version of `ablation_study.py` for running many ablation conditions faster. |
+| `scripts/plot_results.py` | General-purpose plotting utility for core metrics (ATE, success rate, recovery time) vs. packet-loss rate. |
+| `scripts/plot_comparison.py` | Generates the DLGN-vs-baseline comparison plots (dead reckoning, ORB-SLAM3, image matching). |
+| `scripts/plot_comprehensive_results.py` | Produces the combined/aggregate results figures spanning both environments (e.g., Figs. 6–7 in the paper). |
+| `scripts/plot_highscale_results.py` | Plots results produced by `high_scale_experiment.py`. |
+| `scripts/generate_paper_figures.py` | Regenerates all figures used in the paper (Figs. 1–8) from saved experiment logs. |
+| `details.txt` | Supplementary notes on the project/experiment configuration. |
+| `install_dependencies.sh` | Shell script to install required dependencies (ROS 2, Gazebo Harmonic, Python packages such as PyTorch/PyTorch-Geometric, Ultralytics YOLO, etc.). |
+| `test_environment.py` | Sanity-checks that the simulation environment (ROS 2 + Gazebo + world files) is correctly installed and launchable. |
+| `minimal_test.py` | Lightweight smoke test that runs a minimal version of the pipeline to confirm the codebase imports and executes correctly. |
+| `yolo11n.pt` (root copy) | Same YOLOv11n weights as `models/yolo11n.pt`, kept at the repo root for convenience/backward-compatible script paths. |
+
+> Note: `__pycache__/` folders under `communication/`, `perception/`, and `dlg_network/` are auto-generated Python bytecode caches — not source files, and safe to delete/ignore (add to `.gitignore`).
+
+---
+
+## Tested Environments
+
+The paper evaluates DLGN in two structurally distinct Gazebo simulation worlds, both defined under `disaster_world/worlds/`:
+
+| Environment | Description | Robots | Packet Loss Rates | Role in Paper |
+|---|---|---|---|---|
+| **Environment A** (Env-A) | 100 m × 100 m primary test arena — the main environment used for the core results (Figs. 1, 2, 3). | UAV: Iris (downward RGB cam, 10 m altitude) · UGV: Husky (forward RGB cam) | 60%, 70%, 80%, 90% | Primary benchmark: ATE 1.5–4.2 m, success rate 92%→76%, recovery time 1.8–5.8 s |
+| **Environment B** (Env-B) | 100 m × 100 m secondary arena with a **different building layout, obstacle density, and sandy ground texture** — used to test generalization without retraining (Fig. 4–5, Section 6.1). | Same UAV/UGV setup | 60%, 70%, 80%, 90% | Generalization check: ATE 1.7–4.8 m, success rate degrading similarly (92%→91% at 60%, 76%→73% at 90%) |
+
+Both environments share the same simulator/version (Gazebo Harmonic v8.11.0 + ROS 2 Jazzy), robot models, sensor configuration (RGB-only, no LiDAR/GPS), and evaluation protocol (50 trials/condition, mean ± std, paired t-tests at p < 0.05) — isolating environment structure as the only variable between them.
+
+---
+
 ## Experimental Setup
 
 - **Simulator:** Gazebo Harmonic v8.11.0 + ROS 2 (Jazzy)
