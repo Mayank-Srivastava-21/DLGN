@@ -12,8 +12,6 @@ Accepted at **International Conference on Autonomous Aerial Vehicles (ICAAV)- 20
 
 Collaboration between unmanned aerial vehicles (UAVs) and unmanned ground vehicles (UGVs) in GPS-denied, communication-constrained environments is challenging. Existing approaches either rely on high-bandwidth image transmission, continuous inter-robot communication, or additional sensors. We propose **Decentralized Latent Graph Navigation (DLGN)**, a framework that enables resilient UAV–UGV collaboration using only onboard RGB cameras and low-bandwidth communication. DLGN converts raw visual observations into semantic graphs, where nodes represent detected objects and edges encode spatial relationships, and encodes them into compact latent anchors using a Graph Convolutional Network (GCN) trained with a combined contrastive and semantic loss. A blackout-resilient communication protocol models packet loss as a Bernoulli process, allowing the UGV to perform sparse drift correction whenever an aerial anchor is successfully received, falling back to wheel odometry otherwise. Experiments in a simulated 100 m × 100 m Gazebo environment under 60%–90% packet loss show that DLGN achieves an Absolute Trajectory Error (ATE) of 1.5–4.2 m, a success rate of 76%–92%, and requires only 5 KB per transmission — outperforming dead reckoning, ORB-SLAM3, and image-based matching across all metrics while reducing computational cost by up to 37.4%.
 
-**Keywords:** UAV–UGV coordination · GPS-denied navigation · semantic graphs · graph convolutional networks · contrastive learning · communication-constrained systems
-
 ---
 
 ## Key Contributions
