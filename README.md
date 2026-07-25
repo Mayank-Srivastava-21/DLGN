@@ -106,8 +106,6 @@ DLGN/
 | `minimal_test.py` | Lightweight smoke test that runs a minimal version of the pipeline to confirm the codebase imports and executes correctly. |
 | `yolo11n.pt` (root copy) | Same YOLOv11n weights as `models/yolo11n.pt`, kept at the repo root for convenience/backward-compatible script paths. |
 
-> Note: `__pycache__/` folders under `communication/`, `perception/`, and `dlg_network/` are auto-generated Python bytecode caches — not source files, and safe to delete/ignore (add to `.gitignore`).
-
 ---
 
 ## Tested Environments
