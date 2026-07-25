@@ -2,7 +2,7 @@
 
 Official repository for the manuscript **"UAV-Centric Decentralized Latent Graph Navigation for Air-Ground Coordination in GPS-Denied Environments."**
 
-**Accepted at International Conference on Autonomous Aerial Vehicles (ICAAV)- 2026**
+Accepted at **International Conference on Autonomous Aerial Vehicles (ICAAV)- 2026**
 
 **Authors:** Mayank Srivastava, Pragati Nayak, Rachit Bakshi, Gaurav Kumar Jha
 **Affiliation:** Indian Institute of Science Education and Research Bhopal (IISER Bhopal), India
