@@ -4,8 +4,8 @@ Official repository for the manuscript **"UAV-Centric Decentralized Latent Graph
 
 Accepted at **International Conference on Autonomous Aerial Vehicles (ICAAV)- 2026**
 
-**Authors:** Mayank Srivastava, Pragati Nayak, Rachit Bakshi, Gaurav Kumar Jha
-**Affiliation:** Indian Institute of Science Education and Research Bhopal (IISER Bhopal), India
+**Authors:** Mayank Srivastava, Pragati Nayak, Rachit Bakshi, Gaurav Kumar Jha <br>
+**Affiliation:** Indian Institute of Science Education and Research Bhopal (IISER Bhopal), India <br>
 **Email id:** mayanks23@iiserb.ac.in, pragati23@iiserb.ac.in, rachit23@iiserb.ac.in, gaurav23@iiserb.ac.in
 
 ---
