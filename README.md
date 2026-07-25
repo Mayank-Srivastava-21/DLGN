@@ -192,7 +192,7 @@ If you find this work useful, please cite:
   author       = {Mayank Srivastava and Pragati Nayak and Rachit Bakshi and Gaurav Kumar Jha},
   title        = {UAV-Centric Decentralized Latent Graph Navigation (DLGN) for Air-Ground Coordination in GPS-Denied Environments},
   year         = {2026},
-  howpublished = {\url{https://github.com/<username>/<repository-name>}},
+  howpublished = {\url{https://github.com/Mayank-Srivastava-21/DLGN},
   note         = {GitHub repository}
 }
 ```
