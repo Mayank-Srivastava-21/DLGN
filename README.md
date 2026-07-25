@@ -173,12 +173,27 @@ DLGN's advantage holds in a second, structurally different environment without r
 
 If you find this work useful, please cite:
 
+### Paper
+
 ```bibtex
 @inproceedings{srivastava2026dlgn,
   title     = {UAV-Centric Decentralized Latent Graph Navigation for Air-Ground Coordination in GPS-Denied Environments},
   author    = {Srivastava, Mayank and Nayak, Pragati and Bakshi, Rachit and Jha, Gaurav Kumar},
-  booktitle = {Proceedings of [ICAAV-2026]},
+  booktitle = {International Conference on Autonomous Aerial Vehicles (ICAAV)},
+  note      = {Accepted for presentation},
   year      = {2026}
+}
+```
+
+### Code Repository
+
+```bibtex
+@misc{srivastava2026dlgncode,
+  author       = {Mayank Srivastava and Pragati Nayak and Rachit Bakshi and Gaurav Kumar Jha},
+  title        = {UAV-Centric Decentralized Latent Graph Navigation (DLGN) for Air-Ground Coordination in GPS-Denied Environments},
+  year         = {2026},
+  howpublished = {\url{https://github.com/<username>/<repository-name>}},
+  note         = {GitHub repository}
 }
 ```
 
