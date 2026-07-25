@@ -1,10 +1,11 @@
 # UAV-Centric Decentralized Latent Graph Navigation (DLGN) for Air-Ground Coordination in GPS-Denied Environments
 
-Official repository for the paper **"UAV-Centric Decentralized Latent Graph Navigation for Air-Ground Coordination in GPS-Denied Environments."**
+Official repository for the manuscript **"UAV-Centric Decentralized Latent Graph Navigation for Air-Ground Coordination in GPS-Denied Environments."**
+Accepted at International Conference on Autonomous Aerial Vehicles (ICAAV)- 2026
 
 **Authors:** Mayank Srivastava, Pragati Nayak, Rachit Bakshi, Gaurav Kumar Jha
 **Affiliation:** Indian Institute of Science Education and Research Bhopal (IISER Bhopal), India
-**Contact:** mayanks23@iiserb.ac.in, pragati23@iiserb.ac.in, rachit23@iiserb.ac.in, gaurav23@iiserb.ac.in
+**Email id:** mayanks23@iiserb.ac.in, pragati23@iiserb.ac.in, rachit23@iiserb.ac.in, gaurav23@iiserb.ac.in
 
 ---
 
@@ -181,7 +182,7 @@ If you find this work useful, please cite:
 @inproceedings{srivastava2026dlgn,
   title     = {UAV-Centric Decentralized Latent Graph Navigation for Air-Ground Coordination in GPS-Denied Environments},
   author    = {Srivastava, Mayank and Nayak, Pragati and Bakshi, Rachit and Jha, Gaurav Kumar},
-  booktitle = {Proceedings of [Conference/Venue Name]},
+  booktitle = {Proceedings of [ICAAV-2026]},
   year      = {2026}
 }
 ```
@@ -191,7 +192,3 @@ If you find this work useful, please cite:
 ## Acknowledgements
 
 This work was conducted at the Indian Institute of Science Education and Research Bhopal (IISER Bhopal), Department of Data Science and Engineering, and Department of Electrical Engineering and Computer Science.
-
-## License
-
-Add your preferred license here (e.g., MIT, Apache 2.0) before public release.
