@@ -110,7 +110,7 @@ DLGN/
 
 ## Tested Environments
 
-The paper evaluates DLGN in two structurally distinct Gazebo simulation worlds, both defined under `disaster_world/worlds/`:
+The paper evaluates DLGN in two structurally distinct Gazebo simulation worlds, both are defined under `disaster_world/worlds/`:
 
 | Environment | Description | Robots | Packet Loss Rates | Role in Paper |
 |---|---|---|---|---|
