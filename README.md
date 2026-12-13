@@ -1,6 +1,6 @@
 # UAV-Centric Decentralized Latent Graph Navigation (DLGN) for Air-Ground Coordination in GPS-Denied Environments
 
-Accepted at **International Conference on Autonomous Aerial Vehicles (ICAAV)- 2026**
+Accepted at **23rd Edition of IEEE India Council International Conference (INDICON) 2026**
 
 **Authors:** Mayank Srivastava, Pragati Nayak, Rachit Bakshi, Gaurav Kumar Jha <br>
 **Affiliation:** Indian Institute of Science Education and Research Bhopal (IISER Bhopal), India <br>
@@ -172,18 +172,6 @@ DLGN's advantage holds in a second, structurally different environment without r
 ## Citation
 
 If you find this work useful, please cite:
-
-### Paper
-
-```bibtex
-@inproceedings{srivastava2026dlgn,
-  title     = {UAV-Centric Decentralized Latent Graph Navigation for Air-Ground Coordination in GPS-Denied Environments},
-  author    = {Srivastava, Mayank and Nayak, Pragati and Bakshi, Rachit and Jha, Gaurav Kumar},
-  booktitle = {International Conference on Autonomous Aerial Vehicles (ICAAV)},
-  note      = {Accepted for presentation},
-  year      = {2026}
-}
-```
 
 ### Code Repository
 
