@@ -185,8 +185,3 @@ If you find this work useful, please cite:
 }
 ```
 
----
-
-## Acknowledgements
-
-This work was conducted at the Indian Institute of Science Education and Research Bhopal (IISER Bhopal), Department of Data Science and Engineering, and Department of Electrical Engineering and Computer Science.
